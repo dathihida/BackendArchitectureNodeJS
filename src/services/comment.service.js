@@ -13,6 +13,12 @@ class CommentService{
     static async createComment({
         productId, userId, content, parentCommentId = null
     }){
+        console.log('productId nhận vào:', productId);
+        console.log('Dữ liệu query:', {
+            comment_productId: convertObjectIdMongodb(productId),
+            comment_parentId: null
+        });
+
         const comment = new Comment({
             comment_productId: productId,
             comment_userId: userId,
